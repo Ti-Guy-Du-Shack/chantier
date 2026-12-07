@@ -126,7 +126,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 </head>
 <body>
 <header class="band top"><div class="wrap">
-  <p class="credit">Fait par Easymanage inc.</p>
+  <p class="credit">Fait par Easymanage inc. <span id="ver"></span></p>
   <h1 id="h-titre">Chantier — suivi des coûts</h1>
   <p class="sub" id="status"></p>
   <div class="stats">
@@ -323,7 +323,7 @@ const S={dep:[],ent:[],fin:[],cfg:{...clone(DEF),budget:{},pret:null,tps:0.05,tv
 const L=k=>S.cfg[k];
 let db=null,dl=null,editDep=null,editEnt=null,canWrite=true;
 /* ---- stockage local (sur cet appareil) ---- */
-const VERSION='1.0';
+const VERSION='1.1';
 const KEY='chantier-donnees-v1';
 const genId=()=>{const a='abcdefghijklmnopqrstuvwxyz0123456789',r=crypto.getRandomValues(new Uint8Array(20));return [...r].map(x=>a[x%36]).join('')};
 let store;try{store=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){store=null}
@@ -749,7 +749,7 @@ function route(){const v=(location.hash||'#sommaire').slice(1);const ok=VIEWS.in
 addEventListener('hashchange',route);route();render();
 
 /* ---- démarrage ---- */
-$('status').textContent='Données gardées sur cet appareil · version '+VERSION;
+$('status').textContent='Données gardées sur cet appareil';$('ver').textContent='· version '+VERSION;
 db.collection('depenses').onSnapshot(s=>{S.dep=s.docs.map(x=>({id:x.id,...x.data()}));render();firstHint()});
 db.collection('entrepreneurs').onSnapshot(s=>{S.ent=s.docs.map(x=>({id:x.id,...x.data()}));render();firstHint()});
 db.collection('financement').onSnapshot(s=>{S.fin=s.docs.map(x=>({id:x.id,...x.data()}));render()});
